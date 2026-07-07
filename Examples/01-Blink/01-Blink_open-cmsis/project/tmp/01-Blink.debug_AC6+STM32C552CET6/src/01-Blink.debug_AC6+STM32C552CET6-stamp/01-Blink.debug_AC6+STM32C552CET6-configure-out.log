@@ -1,0 +1,9 @@
+-- The C compiler identification is ARMClang 6.21.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: D:/Keil_v5/ARM/ARMCLANG/bin/armclang.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (7.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: H:/Work/00-Developing/WeAct-STM32C5xxCxTx_Coreboard/Examples/01-Blink/01-Blink_open-cmsis/project/tmp/1

@@ -1,0 +1,63 @@
+cbuild-run:
+  generated-by: csolution version 2.13.0+p3-g40b6564e
+  solution: ../01-Blink.csolution.yml
+  target-type: STM32C552CET6
+  target-set: <default>
+  compiler: AC6
+  device: STMicroelectronics::STM32C552CET6
+  device-pack: STMicroelectronics::stm32c5xx_dfp@2.0.0
+  output:
+    - file: 01-Blink.debug_AC6/01-Blink.axf
+      info: generate by 01-Blink.debug_AC6+STM32C552CET6
+      type: elf
+      load: symbols
+    - file: 01-Blink.debug_AC6/01-Blink.hex
+      info: generate by 01-Blink.debug_AC6+STM32C552CET6
+      type: hex
+      load: image
+    - file: 01-Blink.debug_AC6/01-Blink.bin
+      info: generate by 01-Blink.debug_AC6+STM32C552CET6
+      type: bin
+      load: none
+  system-resources:
+    memory:
+      - name: FLASH
+        access: rxn
+        start: 0x08000000
+        size: 0x00080000
+        from-pack: STMicroelectronics::stm32c5xx_dfp@2.0.0
+      - name: SRAM
+        access: rwxn
+        start: 0x20000000
+        size: 0x00020000
+        from-pack: STMicroelectronics::stm32c5xx_dfp@2.0.0
+  system-descriptions:
+    - file: ../stm32c5xx_dfp/SVD/STM32C552.svd
+      type: svd
+  debugger:
+    name: CMSIS-DAP@pyOCD
+    protocol: swd
+    clock: 10000000
+    gdbserver:
+      - port: 3333
+  programming:
+    - algorithm: ../stm32c5xx_dfp/Flash/STM32C5[56]x.xldr
+      start: 0x08000000
+      size: 0x00080000
+      ram-start: 0x20000000
+      ram-size: 0x00020000
+  flash-info:
+    - name: FLASH
+      start: 0x08000000
+      page-size: 0x00000010
+      blocks:
+        - count: 64
+          size: 0x00002000
+  debug-topology:
+    debugports:
+      - dpid: 0
+        accessports:
+          - apid: 0
+            index: 1
+    processors:
+      - apid: 0

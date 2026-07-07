@@ -1,0 +1,1 @@
+cmd='D:/Program Files/CMake/bin/cmake.exe;-G;Ninja;-S;<SOURCE_DIR>;-B;<BINARY_DIR>;-DSOLUTION_ROOT=H:/Work/00-Developing/WeAct-STM32C5xxCxTx_Coreboard/Examples/01-Blink/01-Blink_open-cmsis;-DCMSIS_PACK_ROOT=C:/Users/zhuab/AppData/Local/Arm/Packs;-DCMSIS_COMPILER_ROOT=C:/Users/zhuab/.vscode/extensions/arm.cmsis-csolution-1.66.0-win32-x64/tools/cmsis-toolbox/etc'
