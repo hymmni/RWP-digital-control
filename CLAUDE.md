@@ -1,7 +1,7 @@
 # 인수인계: 리액션 휠 진자 텀프로젝트
 
-작업물은 모두 `ReactionWheelPendulum/`에 있고 이 폴더만으로 빌드된다. ST 라이브러리는 그 안의 `sdk/`에 있다. `Doc/`은 MCU 데이터시트, `Hardware/`는 보드 회로도다. WeAct 원본 예제는 정리하면서 지웠고, 필요하면 커밋 `7547750`에서 꺼낼 수 있다.
-설치, 빌드, 굽기, 실행 방법은 `ReactionWheelPendulum/README.md`에 있다.
+저장소 맨 위 폴더가 프로젝트 폴더다 (예전에는 `ReactionWheelPendulum/` 안에 있었다). ST 라이브러리는 `sdk/`에 있다. WeAct 원본 파일(예제, MCU 데이터시트 `Doc/`, 보드 회로도 `Hardware/`)은 지웠고, 필요하면 커밋 `7547750`에서 꺼낼 수 있다.
+설치, 빌드, 굽기, 실행 방법은 `README.md`에 있다.
 
 ## 사용자와 일하는 방식
 - 한국어로, 쉬운 말로 설명한다. STM32는 처음이지만 값을 직접 바꿔 보고 싶어 한다. 고칠 파일과 줄, 명령을 실행할 폴더를 정확히 알려 준다.
@@ -16,7 +16,7 @@
 - **수업에서 배운 내용으로만 설명한다** (Emulation, Forward/Backward Euler, Tustin, ZOH, f_s ≥ 20 f_B, z평면 안정성, 양자화, 타이머 인터럽트). LQR은 수업에서 다루지 않아 보고서에 넣지 않는다. 펌웨어의 상태 피드백(`p` 키)은 장치 점검용이다.
 - 발표자료 PID(P 340, I 880, D 20, N 100, 1 ms, Forward Euler, 입력은 φ = θ − π)에 휠 속도 피드백(Kw 0.1)과 적분 제한(±1 V)을 처음부터 더한다. 발표자료 PID만으로는 시뮬레이션에서 항상 휠이 과속한다. 이것은 "개선 전" 비교로만 쓴다.
 - 보고서에서 Kw 항은 "휠 속도 피드백(P제어)"이라고 부른다. 예전 Simulink 파일의 블록 이름 "Assist"는 쓰지 않는다.
-- 자세한 근거는 `ReactionWheelPendulum/docs/2026-12-13-simulink-pid-design.md`.
+- 자세한 근거는 `docs/2026-12-13-simulink-pid-design.md`.
 
 ## 현재 상태 (2026-12-13)
 - 끝남: 펌웨어 PID, 자동 재스윙업, 버튼만으로 동작, 실제 보드에서 확인.
@@ -27,7 +27,7 @@
   2. 결과 그래프로 보고서와 PPT에 Step 3 추가. PPT 원본(`RWP_2차_정리본.pptx`)과 예전 Simulink 파일(`RWP_PID_Block.zip`)은 저장소에 없으므로 사용자에게 받는다.
 
 ## 하드웨어
-- **전체 배선표: `ReactionWheelPendulum/docs/wiring.md`** (전원, GND, 엔코더 선, 연결 확인 방법).
+- **전체 배선표: `docs/wiring.md`** (전원, GND, 엔코더 선, 연결 확인 방법).
 - 보드 WeAct STM32C552CET6, 드라이버 DRV8874 모듈, 진자 엔코더 8192 카운트/회전, 휠 모터 MB-3866E (24 V, 정격 약 0.68 A, 엔코더 800 카운트/회전).
 - 핀: EN=PA8(PWM 20 kHz), PH=PB12, SEP(nSLEEP)=PB13, FUT(nFAULT)=PB14, 진자 엔코더 PA15/PB3(TIM2), 휠 엔코더 PB4/PB5, KEY=PA0, LED=PE2. 모듈의 POE와 IOE는 GND, VREF는 3.3 V, CS는 연결 안 함.
 - 부호: 정면에서 반시계가 +. 진자 +1, 휠 −1, 모터 +1.
@@ -41,7 +41,7 @@
 - 소프트웨어에는 전류 제한이 없다. 모터 저항 때문에 정지 상태 24 V에서 약 2.1 A까지 흐른다.
 
 ## 코드를 고친 뒤 확인
-`ReactionWheelPendulum/`에서 (`sim/build`가 없으면 `mkdir -p sim/build`):
+저장소 맨 위 폴더에서 (`sim/build`가 없으면 `mkdir -p sim/build`):
 ```bash
 gcc -O2 -Wall -Wextra -o sim/build/sim sim/sim.c App/control.c -lm
 ./sim/build/sim && ./sim/build/sim off && ./sim/build/sim hit    # PASS, 7/7, 60/60

@@ -4,7 +4,7 @@
 
 ## 실행
 
-이 폴더(`ReactionWheelPendulum/matlab`)를 통째로 MATLAB이 있는 PC에 복사하고, MATLAB의 현재 폴더를 이 폴더로 바꾼 뒤:
+이 폴더(`matlab`)를 통째로 MATLAB이 있는 PC에 복사하고, MATLAB의 현재 폴더를 이 폴더로 바꾼 뒤:
 
 ```matlab
 rwp_real_build                   % .slx 세 개 생성 (한 번만)

@@ -8,7 +8,7 @@
  *       뒤에 sfb 를 붙이면 PID 대신 상태 피드백 (점검용).  예: ./sim hit sfb
  *   ./sim lqr       : 아래 PLANT 값으로 이산 LQR 이득 K 계산 (config.h 에 넣을 값)
  *
- * 컴파일 (ReactionWheelPendulum 폴더에서):
+ * 컴파일 (저장소 맨 위 폴더에서):
  *   gcc -O2 -o sim/build/sim sim/sim.c App/control.c -lm
  * 게인을 파일 수정 없이 바꿔 보기:  gcc ... -DPID_D=30.0f -DPID_KW=0.0f ...
  *

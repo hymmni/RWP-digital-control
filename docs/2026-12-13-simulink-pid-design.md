@@ -96,7 +96,7 @@ P = 340,  I = 880,  D = 20,  N = 100,  Ts = 1 ms,  Forward Euler     (발표자�
 
 ## 6. 만들 것
 
-### Simulink: `ReactionWheelPendulum/matlab/`
+### Simulink: `matlab/`
 
 | 파일 | 역할 |
 |---|---|
@@ -116,7 +116,7 @@ P = 340,  I = 880,  D = 20,  N = 100,  Ts = 1 ms,  Forward Euler     (발표자�
   3. 디지털 시뮬레이션 vs 실측 로그
   4. 발표자료 PID vs 사용할 PID (각도 기준 오차 0.2°)
 
-### 펌웨어: `ReactionWheelPendulum/`
+### 펌웨어: `App/`, `sim/`
 
 | 파일 | 변경 |
 |---|---|
