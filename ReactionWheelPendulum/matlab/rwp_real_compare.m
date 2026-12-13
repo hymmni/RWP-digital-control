@@ -1,7 +1,7 @@
 function rwp_real_compare(logfile)
 % 시뮬레이션을 실행하고 그래프(PNG)를 results 폴더에 저장한다.
 %   rwp_real_compare                  : 시뮬레이션끼리만 비교
-%   rwp_real_compare('../pid1.csv')   : 보드 로그(monitor.py --log 로 저장)도 같이 비교
+%   rwp_real_compare('../pid5_clean.csv') : 보드 로그(monitor.py --log 로 저장)도 같이 비교
 if nargin < 1, logfile = ''; end
 here = fileparts(mfilename('fullpath'));
 outdir = fullfile(here, 'results');
@@ -46,14 +46,15 @@ plot_runs(runs, names, '샘플링 주기 비교', fullfile(outdir, '2_sampling_t
 % ---------- 3. 시뮬레이션 vs 실제 보드 ----------
 if ~isempty(logfile)
     rb = read_log(logfile);
-    P = rwp_real_params(); P.Tstop = min(60, max(20, rb.t(end)));
+    P = rwp_real_params(); P.Tstop = min(120, max(20, rb.t(end)));   % 로그 길이만큼
     rs = rwp_real_run('rwp_real_digital', P);
     fprintf('\n3. 시뮬레이션 vs 실제 보드\n');
     report('시뮬레이션', rs);
     report('실제 보드', rb);
     plot_runs({rs, rb}, {'시뮬레이션', '실제 보드'}, '시뮬레이션 vs 실제 보드', fullfile(outdir, '3_sim_vs_board.png'));
+    plot_runs({rs, rb}, {'시뮬레이션', '실제 보드'}, '시뮬레이션 vs 실제 보드 (처음 10초)', fullfile(outdir, '3b_sim_vs_board_10s.png'), 10);
 else
-    fprintf('\n3. 보드 로그가 없어 건너뜀. 예: rwp_real_compare(''../pid1.csv'')\n');
+    fprintf('\n3. 보드 로그가 없어 건너뜀. 예: rwp_real_compare(''../pid5_clean.csv'')\n');
 end
 
 % ---------- 4. 발표자료 PID vs 휠 속도 피드백 + 적분 제한 ----------
@@ -111,7 +112,7 @@ function y = wrap(x)
 y = mod(x + pi, 2*pi) - pi;
 end
 
-function plot_runs(runs, names, ttl, file)
+function plot_runs(runs, names, ttl, file, tmax)      % tmax 를 주면 0 ~ tmax 초만 그린다
 f = figure('Name', ttl, 'Position', [100 100 900 700]);
 lab = {'각도 \phi [도]', '휠 속도 [rad/s]', '전압 [V]'};
 for p = 1:3
@@ -130,6 +131,7 @@ for p = 1:3
         plot(r.t, y, 'LineWidth', 1);
     end
     ylabel(lab{p});
+    if nargin > 4, xlim([0 tmax]); end
     if p == 1, title(ttl); legend(names, 'Location', 'best'); end
 end
 xlabel('시간 [s]');
