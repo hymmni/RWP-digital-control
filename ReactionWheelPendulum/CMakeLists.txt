@@ -7,10 +7,9 @@
 cmake_minimum_required(VERSION 3.20)
 project(rwp C ASM)
 
-# ST 드라이버/CMSIS 위치 (WeAct 예제에 들어 있는 것을 같이 씀)
-set(STM32C5_SDK ${CMAKE_CURRENT_SOURCE_DIR}/../Examples/01-Blink/01-Blink_open-cmsis
-    CACHE PATH "stm32c5xx_drivers, stm32c5xx_dfp, arch/cmsis 가 들어 있는 폴더")
-set(HAL ${STM32C5_SDK}/stm32c5xx_drivers/hal)
+# ST 드라이버/CMSIS 위치
+set(SDK ${CMAKE_CURRENT_SOURCE_DIR}/sdk)
+set(HAL ${SDK}/drivers/hal)
 
 add_executable(rwp
     App/main.c
@@ -47,14 +46,14 @@ target_include_directories(rwp PRIVATE
     App
     Core
     Core/RTE
-    ${STM32C5_SDK}/arch/cmsis/CMSIS/Core/Include
-    ${STM32C5_SDK}/stm32c5xx_dfp/Include
+    ${SDK}/cmsis/Include
+    ${SDK}/device/Include
     ${HAL}
-    ${STM32C5_SDK}/stm32c5xx_drivers/ll
-    ${STM32C5_SDK}/stm32c5xx_drivers/timebases
+    ${SDK}/drivers/ll
+    ${SDK}/drivers/timebases
 )
 
-set(LINKER_SCRIPT ${STM32C5_SDK}/stm32c5xx_dfp/Source/Templates/gcc/linker/stm32c55xxe_flash.ld)
+set(LINKER_SCRIPT ${SDK}/device/stm32c55xxe_flash.ld)
 target_link_options(rwp PRIVATE -T${LINKER_SCRIPT} -Wl,-Map=rwp.map,--print-memory-usage)
 target_link_libraries(rwp PRIVATE m)
 set_target_properties(rwp PROPERTIES SUFFIX .elf LINK_DEPENDS ${LINKER_SCRIPT})

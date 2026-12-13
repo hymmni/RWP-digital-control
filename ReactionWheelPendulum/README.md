@@ -17,7 +17,7 @@ gcc -O2 -o sim/build/sim sim/sim.c App/control.c -lm
 ./sim/build/sim                   # 마지막 줄이 PASS 면 준비 끝
 ```
 
-저장소 전체를 클론해야 한다. ST 라이브러리를 `../Examples/01-Blink/01-Blink_open-cmsis`에서 가져다 쓴다.
+빌드에 필요한 파일은 모두 이 폴더 안에 있다. `ReactionWheelPendulum/`만 따로 복사해도 빌드된다.
 
 ## 굽기
 
@@ -54,5 +54,6 @@ python3 tools/analyze_log.py run1.csv       # 유지 시간, 흔들림, 실제 �
 | `App/main.c`, `hw.c`, `usb_cdc.c` | 버튼/LED/로그, 핀과 타이머, USB 시리얼 |
 | `sim/sim.c` | 같은 `control.c`를 PC에서 시험. `sim`, `sim hit`(치기 60가지), `sim off`(각도 기준 오차) |
 | `matlab/` | Simulink 모델 생성과 비교 ([README](matlab/README.md)) |
+| `Core/`, `sdk/` | 클럭 등 시스템 초기화, ST 라이브러리. 고칠 일 없음 |
 | `docs/` | [배선표](docs/wiring.md), 설계안과 실험 결과 |
 | `*.csv` | 실험 로그. 보고서용은 `pid5_clean.csv`(82초 연속 균형), `pid4.csv`(손으로 3번 넘어뜨림) |

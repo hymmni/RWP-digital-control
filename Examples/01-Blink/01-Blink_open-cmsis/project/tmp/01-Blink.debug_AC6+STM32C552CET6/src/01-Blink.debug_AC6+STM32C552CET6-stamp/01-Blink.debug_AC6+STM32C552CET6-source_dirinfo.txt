@@ -1,9 +1,0 @@
-# This is a generated file and its contents are an internal implementation detail.
-# The download step will be re-executed if anything in this file changes.
-# No other meaning or use of this file is supported.
-
-method=source_dir
-command=
-source_dir=H:/Work/00-Developing/WeAct-STM32C5xxCxTx_Coreboard/Examples/01-Blink/01-Blink_open-cmsis/project/tmp/01-Blink.debug_AC6+STM32C552CET6
-work_dir=
-

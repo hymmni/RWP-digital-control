@@ -1,6 +1,6 @@
 # 인수인계: 리액션 휠 진자 텀프로젝트
 
-실제 작업은 `ReactionWheelPendulum/`에 있다. 나머지는 WeAct 보드의 원본 저장소이고, `Examples/01-Blink/01-Blink_open-cmsis`는 빌드에 필요하므로 지우지 않는다.
+작업물은 모두 `ReactionWheelPendulum/`에 있고 이 폴더만으로 빌드된다. ST 라이브러리는 그 안의 `sdk/`에 있다. `Doc/`은 MCU 데이터시트, `Hardware/`는 보드 회로도다. WeAct 원본 예제는 정리하면서 지웠고, 필요하면 커밋 `7547750`에서 꺼낼 수 있다.
 설치, 빌드, 굽기, 실행 방법은 `ReactionWheelPendulum/README.md`에 있다.
 
 ## 사용자와 일하는 방식
