@@ -25,13 +25,13 @@
 - **다음 할 일**
   1. MATLAB이 있는 PC에서 `matlab/`의 `rwp_real_build`, `rwp_real_compare('../pid5_clean.csv')` 실행. **실제 Simulink에서는 한 번도 실행하지 않았다.** 블록 연결과 식은 Simulink 함수를 흉내 낸 Octave 환경에서 확인했다. 첫 실행에서 블록/설정 이름이나 버전 문제로 오류가 날 수 있다.
   2. 결과 그래프로 보고서와 PPT에 Step 3 추가. PPT 원본(`RWP_2차_정리본.pptx`)과 예전 Simulink 파일(`RWP_PID_Block.zip`)은 저장소에 없으므로 사용자에게 받는다.
-  3. (선택) 24 V를 끄고 OUT1–OUT2 저항을 멀티미터로 재서 R = 11.24 Ω 확인.
 
 ## 하드웨어
+- **전체 배선표: `ReactionWheelPendulum/docs/wiring.md`** (전원, GND, 엔코더 선, 연결 확인 방법).
 - 보드 WeAct STM32C552CET6, 드라이버 DRV8874 모듈, 진자 엔코더 8192 카운트/회전, 휠 모터 MB-3866E (24 V, 정격 약 0.68 A, 엔코더 800 카운트/회전).
-- 핀: EN=PA8(PWM 20 kHz), PH=PB12, SEP(nSLEEP)=PB13, FUT(nFAULT)=PB14, 진자 엔코더 PA15/PB3(TIM2), 휠 엔코더 PB4/PB5, KEY=PA0, LED=PE2. 모듈의 POE와 IOE는 GND, VREF는 3.3 V.
+- 핀: EN=PA8(PWM 20 kHz), PH=PB12, SEP(nSLEEP)=PB13, FUT(nFAULT)=PB14, 진자 엔코더 PA15/PB3(TIM2), 휠 엔코더 PB4/PB5, KEY=PA0, LED=PE2. 모듈의 POE와 IOE는 GND, VREF는 3.3 V, CS는 연결 안 함.
 - 부호: 정면에서 반시계가 +. 진자 +1, 휠 −1, 모터 +1.
-- 실측값: ω0 9.43 rad/s, J 0.00493, mgl 0.4385, Jr 3.75e-5(도면+추정), kt=ke 0.0468, R 11.24 Ω. `config.h`, `sim/sim.c`, `matlab/rwp_real_params.m`에 같은 값이 있으니 바꿀 때 함께 바꾼다.
+- 실측값: ω0 9.43 rad/s, J 0.00493, mgl 0.4385, Jr 3.75e-5(도면+추정), kt=ke 0.0468, R 11.24 Ω(멀티미터로 OUT1–OUT2를 4번 잰 값은 11.1~15.1 Ω). `config.h`, `sim/sim.c`, `matlab/rwp_real_params.m`에 같은 값이 있으니 바꿀 때 함께 바꾼다.
 - ADAMS 모델의 질량은 실제보다 약 6.6배 크므로 쓰지 않는다.
 
 ## 문제가 생기면
